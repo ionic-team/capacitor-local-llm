@@ -1,0 +1,41 @@
+name: Release Dev
+
+on:
+  push:
+    branches:
+      - next
+  workflow_dispatch:
+
+concurrency:
+  group: release-dev
+  cancel-in-progress: true
+
+jobs:
+  publish-dev:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!contains(github.event.head_commit.message, 'chore(next): release') &&
+       !contains(github.event.head_commit.message, 'sync next branch manifest'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: 'npm'
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+
+      - name: Set dev version
+        run: |
+          BASE_VERSION=$(node -p "require('./package.json').version.split('-')[0]")
+          DEV_VERSION="${BASE_VERSION}-dev.$(date -u +%Y%m%dT%H%M%S)"
+          npm version "$DEV_VERSION" --no-git-tag-version
+
+      - name: Publish to npm
+        run: npm publish --access public --tag dev
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
