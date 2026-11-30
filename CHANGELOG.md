@@ -1,3 +1,17 @@
+# Changelog
+
+## [2.0.0](https://github.com/ionic-team/capacitor-local-llm/compare/v1.0.1...v2.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* Requires Capacitor 9 (@capacitor/core >=9.0.0).
+
+### Bug Fixes
+
+* pin conventionalcommits preset to v9 for writer@8 compatibility ([2de8416](https://github.com/ionic-team/capacitor-local-llm/commit/2de84163a4045c727a900abacdb2e03eec24e505))
+* use conventionalcommits preset for semantic-release ([#21](https://github.com/ionic-team/capacitor-local-llm/issues/21)) ([a615a0e](https://github.com/ionic-team/capacitor-local-llm/commit/a615a0e71c9cdc52840dc6f23b6aa6db9d86a9b4))
+
 ## [1.0.1](https://github.com/ionic-team/capacitor-local-llm/compare/v1.0.0...v1.0.1) (2026-11-30)
 
 
@@ -5,7 +19,7 @@
 
 * **android:** keep ML Kit GenAI working with R8 ([2f5059c](https://github.com/ionic-team/capacitor-local-llm/commit/2f5059c5a1cb9437f8d861a1a14f5aa134535f52))
 
-# 1.0.0 (2026-05-11)
+## 1.0.0 (2026-05-11)
 
 
 ### Bug Fixes
