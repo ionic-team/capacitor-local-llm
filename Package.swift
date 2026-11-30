@@ -10,13 +10,13 @@ let package = Package(
             targets: ["LocalLLMPlugin"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0")
+        .package(name: "capacitor-ios", path: "example-app/node_modules/@capacitor/ios")
     ],
     targets: [
         .target(
             name: "LocalLLMPlugin",
             dependencies: [
-                .product(name: "Capacitor", package: "capacitor")
+                .product(name: "Capacitor", package: "capacitor-ios")
             ],
             path: "ios/Sources/LocalLLMPlugin"),
         .testTarget(
