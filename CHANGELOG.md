@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/ionic-team/capacitor-local-llm/compare/v1.0.0...v1.0.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **android:** keep ML Kit GenAI working with R8 ([2f5059c](https://github.com/ionic-team/capacitor-local-llm/commit/2f5059c5a1cb9437f8d861a1a14f5aa134535f52))
+
 # 1.0.0 (2026-05-11)
 
 
