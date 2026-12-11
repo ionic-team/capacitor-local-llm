@@ -1,3 +1,9 @@
+## 1.0.2 (2026-12-11)
+
+### Bug Fixes
+
+* **android:** keep ML Kit GenAI working with R8 (2f5059c)
+
 # 1.0.0 (2026-05-11)
 
 
