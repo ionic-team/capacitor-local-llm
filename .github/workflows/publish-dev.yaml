@@ -3,6 +3,10 @@ name: Publish Dev
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC)
+
 jobs:
   publish-dev:
     runs-on: ubuntu-latest
@@ -15,6 +19,9 @@ jobs:
           cache: 'npm'
           registry-url: 'https://registry.npmjs.org'
 
+      # Trusted publishing needs npm >= 11.5.1, and Node 22 ships with npm 10
+      - run: npm install -g npm@^11.5.1
+
       - run: npm ci
 
       - run: npm run build
@@ -26,5 +33,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish --tag dev --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
