@@ -23,10 +23,12 @@ jobs:
           node-version: 22
           cache: 'npm'
 
+      # Trusted publishing needs npm >= 11.5.1, and Node 22 ships with npm 10
+      - run: npm install -g npm@^11.5.1
+
       - run: npm ci
 
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npx semantic-release
