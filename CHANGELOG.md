@@ -1,3 +1,10 @@
+## [1.0.3](https://github.com/ionic-team/capacitor-local-llm/compare/v1.0.2...v1.0.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* blank 1.0.3 release ([5c731cb](https://github.com/ionic-team/capacitor-local-llm/commit/5c731cbd5418846f631e60f5e4748c9b19c35033))
+
 ## 1.0.2 (2026-12-11)
 
 ### Bug Fixes
