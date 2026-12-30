@@ -32,4 +32,4 @@ jobs:
           npm version "0.0.0-dev.${SHA}" --no-git-tag-version
 
       - name: Publish to npm
-        run: npm publish --tag dev --access public
+        run: npm publish --tag dev-8 --access public
