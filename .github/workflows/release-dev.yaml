@@ -6,6 +6,10 @@ on:
       - next
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC)
+
 concurrency:
   group: release-dev
   cancel-in-progress: true
@@ -37,5 +41,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish --access public --tag dev
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
